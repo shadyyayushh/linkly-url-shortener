@@ -47,6 +47,10 @@ A full-stack URL shortening application built with FastAPI, PostgreSQL, and Java
 ├── requirements.txt
 ├── test_db.py
 └── README.md
+├── screenshots/
+│   ├── dashboard.png
+│   ├── url-shortening.png
+│   └── api-documentation.png
 ```
 
 ## Installation and Setup
@@ -104,6 +108,20 @@ uvicorn app.main:app --port 8001
 Open the dashboard:
 
 http://127.0.0.1:8001/
+
+
+## Screenshots
+
+### 1. Linkly Dashboard
+![Linkly Dashboard](screenshots/dashboard.png)
+
+### 2. URL Shortening
+![Generated Short URL](screenshots/url-shortening.png)
+
+### 3. API Documentation
+![FastAPI Swagger Documentation](screenshots/api-documentation.png)
+
+
 
 ## API Endpoints
 
