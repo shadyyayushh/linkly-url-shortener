@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linkly - URL Shortener</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">↗</span>
+                <h2>Linkly</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">▦ Dashboard</a>
+                <a href="#shortener" class="nav-link">↗ URL Shortener</a>
+                <a href="#history" class="nav-link">◷ URL History</a>
+                <a href="#analytics" class="nav-link">▥ Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>URL SHORTENER API</p>
+                <span class="status-indicator">● Backend Connected</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage and track your shortened URLs.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">U</div>
+                    <span>User</span>
+                </div>
+            </header>
+
+            <section class="stats-grid" id="analytics">
+
+                <div class="stat-card">
+                    <p>Total URLs</p>
+                    <h2 id="totalUrls">0</h2>
+                    <span>All shortened links</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Clicks</p>
+                    <h2 id="totalClicks">0</h2>
+                    <span>Across all links</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Clicks</p>
+                    <h2 id="averageClicks">0</h2>
+                    <span>Per shortened URL</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Most Popular</p>
+                    <h2 id="popularUrl">--</h2>
+                    <span>Most clicked short code</span>
+                </div>
+
+            </section>
+
+            <section class="shortener-card" id="shortener">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Shorten a URL</h2>
+                        <p>Transform long URLs into short, shareable links.</p>
+                    </div>
+                    <span class="tag">FAST & SIMPLE</span>
+                </div>
+
+                <form id="shortenForm">
+
+                    <label for="originalUrl">Original URL</label>
+                    <input
+                        type="url"
+                        id="originalUrl"
+                        placeholder="https://example.com/your-long-url"
+                        required
+                    >
+
+                    <label for="customCode">Custom alias (optional)</label>
+                    <input
+                        type="text"
+                        id="customCode"
+                        placeholder="e.g. myportfolio"
+                        minlength="3"
+                        maxlength="10"
+                    >
+
+                    <button type="submit" id="shortenBtn">
+                        Generate Short URL ↗
+                    </button>
+
+                </form>
+
+                <div id="shortenResult" class="result-box hidden">
+                    <p>Your shortened URL is ready!</p>
+                    <div class="result-link">
+                        <a id="shortUrl" href="#" target="_blank"></a>
+                        <button type="button" id="copyBtn">Copy</button>
+                    </div>
+                </div>
+
+                <p id="message" class="message"></p>
+
+            </section>
+
+            <section class="history-card" id="history">
+
+                <div class="history-header">
+                    <div>
+                        <h2>Your URLs</h2>
+                        <p>Manage all your shortened links.</p>
+                    </div>
+
+                    <button id="refreshBtn" class="refresh-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by short code or original URL..."
+                    >
+                    <button id="searchBtn">Search</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SHORT CODE</th>
+                                <th>ORIGINAL URL</th>
+                                <th>CLICKS</th>
+                                <th>CREATED</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="urlTableBody">
+                            <tr>
+                                <td colspan="5">Loading URLs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button id="previousBtn">← Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button id="nextBtn">Next →</button>
+                </div>
+
+            </section>
+
+            <footer>
+                Built with FastAPI, PostgreSQL, HTML, CSS and JavaScript.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
