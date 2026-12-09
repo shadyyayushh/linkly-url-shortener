@@ -33,7 +33,9 @@ A full-stack URL shortening application built with FastAPI, PostgreSQL, and Java
 ## Project Structure
 
 ```text
+
 02_URL_Shortener/
+│
 ├── app/
 │   ├── __init__.py
 │   ├── main.py
@@ -42,15 +44,18 @@ A full-stack URL shortening application built with FastAPI, PostgreSQL, and Java
 │       ├── index.html
 │       ├── style.css
 │       └── script.js
-├── .gitignore
-├── .env
-├── requirements.txt
-├── test_db.py
-└── README.md
+│
 ├── screenshots/
 │   ├── dashboard.png
 │   ├── url-shortening.png
 │   └── api-documentation.png
+│
+├── .gitignore
+├── .env                  # Local only, not uploaded to GitHub
+├── requirements.txt
+├── test_db.py
+└── README.md
+
 ```
 
 ## Installation and Setup
